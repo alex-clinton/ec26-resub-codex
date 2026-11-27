@@ -1,0 +1,776 @@
+\section{A direct proof of the selection-integral theorem}
+\label{app:selection}
+
+We prove the selection and exact realization claims directly, without
+invoking a theorem on measurable selection, measurable projection, or
+purification. The compact constraint construction below supplies the measurable
+choices needed in the proof. All compact sets in this appendix are
+metrizable, and distances on subsets of $\RR^d$ are Euclidean.
+
+\subsection{Measurable choices from compact constraints}
+
+\begin{lemma}[Compact constraints]\label{lem:constraints}
+Let $X$ be a standard Borel space and $B$ a nonempty compact metric space.
+For $j\geq1$, let $c_j:X\times B\to[0,\infty)$ be Borel, with
+$c_j(x,\cdot)$ continuous for each $x$. Set
+\[
+    D_x=\cbr{b\in B:c_j(x,b)=0\text{ for every }j},
+    \qquad E=\cbr{x:D_x\neq\varnothing}.
+\]
+Then $E$ is Borel, each $D_x$ is compact, and there is a Borel map
+$b:E\to B$ with $b(x)\in D_x$.
+If $\psi:X\times B\to\RR$ is Borel and continuous in its second
+argument, then its maximum and minimum over $D_x$ are Borel functions on
+$E$, and each has a Borel optimizing choice. If
+$T:X\times B\to\RR^k$ is Borel and continuous in its second argument,
+then $T(x,D_x)$ is compact and
+\[
+    (x,y)\longmapsto
+    \operatorname{dist}\rbr{y,T(x,D_x)}
+\]
+is Borel on $E\times\RR^k$. Giving this distance the value $+\infty$
+when $x\notin E$ makes it Borel on all of $X\times\RR^k$.
+\end{lemma}
+\begin{proof}
+Combine the constraints into the single function
+\[
+    c(x,b)=\sum_{j=1}^{\infty}2^{-j}\min\{1,c_j(x,b)\}.
+\]
+The series converges uniformly, so $c$ is Borel and continuous in $b$,
+and $D_x=\{b:c(x,b)=0\}$. For every fixed nonempty compact set
+$L\subseteq B$, choose a countable dense subset $\{b_{L,k}\}_{k\geq1}$.
+Continuity gives
+\[
+    m_L(x):=\min_{b\in L}c(x,b)
+           =\inf_{k\geq1}c(x,b_{L,k}).
+\]
+Thus $m_L$ is Borel and $D_x\cap L\neq\varnothing$ exactly when
+$m_L(x)=0$. Taking $L=B$ proves that $E$ is Borel.
+
+For completeness, construct a selector using only these tests. Fix a
+rooted tree of nonempty compact subsets of $B$, with root $B$. Cover
+each node by finitely many intersections of that node with closed balls
+of sufficiently small radius; discard empty intersections. Arrange that
+all nodes at depth $n\geq1$ have diameter at most $2^{-n}$, and fix an
+ordering of each node's children. For $x\in E$, start at the root and
+repeatedly choose the first child meeting $D_x$. Such a child exists
+because the children cover their parent. Each choice is Borel by the
+preceding test. The selected nodes form a nested sequence of compact
+sets meeting the closed set $D_x$, with diameters tending to zero.
+Their intersection is therefore one point in $D_x$. Fixing a
+representative in every node gives Borel, finitely valued maps at each
+depth that converge to this point. Their limit is the required Borel
+selector.
+
+Let $M(x)=\max_{b\in D_x}\psi(x,b)$ for $x\in E$. For any rational
+$r$, the condition $M(x)\geq r$ is the feasibility condition obtained by
+adjoining the continuous nonnegative constraint
+$\max\{r-\psi(x,b),0\}=0$. Hence $M$ is Borel. Adjoining instead
+$\abr{\psi(x,b)-M(x)}=0$ on the parameter space $E$ gives a Borel
+maximizer by the selector construction. Apply the same argument to
+$-\psi$ for minima. Finally, with parameters $(x,y)$, minimize
+$\nbr{T(x,b)-y}$ over $D_x$. This proves the image-distance assertion;
+compactness of the image follows from continuity.
+\end{proof}
+
+\begin{lemma}[Lexicographic choice]\label{lem:lex}
+In Lemma~\ref{lem:constraints}, suppose additionally that $B$ is a
+subset of a real topological vector space and that a countable family
+$\ell_1,\ell_2,\ldots$ of continuous affine functions separates its
+points. There is a Borel choice $b^*(x)\in D_x$, for $x\in E$, with no
+nontrivial midpoint decomposition in $D_x$: if
+\[
+    b^*(x)=\tfrac12(b^-+b^+),\qquad b^-,b^+\in D_x,
+\]
+then $b^-=b^+=b^*(x)$. Neither $B$ nor $D_x$ is required to be convex.
+\end{lemma}
+\begin{proof}
+Successively maximize $\ell_1,\ell_2,\ldots$. More precisely, put
+$D_x^0=D_x$ and, for $j\geq1$, define
+\[
+    a_j(x)=\max_{b\in D_x^{j-1}}\ell_j(b),\qquad
+    D_x^j=\cbr{b\in D_x^{j-1}:\ell_j(b)=a_j(x)}.
+\]
+Induction using Lemma~\ref{lem:constraints} shows that every $a_j$ is
+Borel: the first $j-1$ maximizing equalities are additional continuous
+constraints. The sets $D_x^j$ are nonempty, compact, and nested.
+Their intersection is nonempty by compactness and has at most one point
+because the $\ell_j$ separate points. The compact-constraint lemma,
+with all the maximizing equalities adjoined, makes this unique point
+$b^*(x)$ a Borel function of $x$.
+
+If $b^*(x)$ is the midpoint of $b^-,b^+\in D_x$, affinity and maximality
+of $\ell_1$ force both points into $D_x^1$. Repeating this argument
+forces both into every $D_x^j$. Uniqueness of their intersection proves
+the assertion.
+\end{proof}
+
+\subsection{Finite-dimensional convex hulls}
+
+We record the finite-dimensional facts used below, including their
+measurability statements. Suppose that $F(x)$ is a nonempty compact
+subset of a fixed compact set $C\subseteq\RR^d$ and that
+$(x,y)\mapsto\operatorname{dist}(y,F(x))$ is Borel. This distance is
+continuous in $y$.
+
+Every point in $\operatorname{co}F(x)$ is a convex combination of at
+most $d+1$ points of $F(x)$. Indeed, consider a finite convex
+combination $\sum_{i=1}^k\lambda_i p_i$ with all $\lambda_i>0$ and
+$k>d+1$. The vectors $(p_i,1)\in\RR^{d+1}$ are linearly dependent,
+so there are numbers $\beta_i$, not all zero, such that
+\[
+    \sum_i\beta_i p_i=0,\qquad \sum_i\beta_i=0.
+\]
+Some $\beta_i$ are positive and some negative. Taking
+$\varepsilon=\min_{\beta_i>0}\lambda_i/\beta_i$ and replacing
+$\lambda_i$ by $\lambda_i-\varepsilon\beta_i$ preserves the represented
+point, the sum of the coefficients, and nonnegativity, while making
+at least one coefficient zero. Repetition proves the claim.
+Consequently, writing
+\[
+    \Delta_d=\cbr{\lambda\in[0,1]^{d+1}:\sum_{i=1}^{d+1}\lambda_i=1},
+\]
+we have the compact-image representation
+\[
+    \operatorname{co}F(x)
+    =\cbr{\sum_{i=1}^{d+1}\lambda_i p_i:
+          (p_1,\ldots,p_{d+1},\lambda)
+                    \in F(x)^{d+1}\times\Delta_d}.
+\]
+Thus the convex hull is compact. On the fixed compact space
+$C^{d+1}\times\Delta_d$, membership of every $p_i$ in $F(x)$ is a
+continuous nonnegative distance constraint. The displayed sum is a
+continuous map. Lemma~\ref{lem:constraints} therefore proves that
+$(x,y)\mapsto\operatorname{dist}(y,\operatorname{co}F(x))$ is Borel.
+The same lemma, maximizing the continuous objective
+$\langle r,p\rangle$ over $p\in F(x)$, shows that the support function
+\[
+    h_F(x,r)=\max_{p\in F(x)}\langle r,p\rangle
+            =\max_{p\in\operatorname{co}F(x)}\langle r,p\rangle
+\]
+is Borel in $(x,r)$. For fixed $x$, it is continuous in $r$.
+
+The convex hull has the following countable description:
+\begin{equation}
+    \operatorname{co}F(x)
+       =\cbr{y\in\RR^d:
+            \langle r,y\rangle\leq h_F(x,r)
+                         \text{ for every }r\in\QQ^d}.
+    \label{eq:rational-support}
+\end{equation}
+One inclusion follows from the definition of the support function.
+For the reverse inclusion, let $y\notin K:=\operatorname{co}F(x)$
+and choose a nearest point $p\in K$. Set $u=y-p\neq0$. For $w\in K$,
+convexity and minimality of $p$ imply
+\[
+    \nbr{y-p}^2
+       \leq\nbr{y-p-t(w-p)}^2\qquad(0\leq t\leq1).
+\]
+Subtracting the left side, dividing by $t>0$, and letting $t$ decrease
+to zero gives $\langle u,w-p\rangle\leq0$. Hence
+\[
+    \langle u,y\rangle-h_F(x,u)\geq\nbr{u}^2>0.
+\]
+Continuity in the direction vector preserves this strict inequality
+for some rational vector sufficiently close to $u$. This contradicts
+the right side of~\eqref{eq:rational-support} and proves the equality.
+
+Recall that a point of a convex set is extreme if it is not the midpoint
+of two distinct points of the set. This is equivalent to not being a
+nontrivial point of any segment in the set: such a segment contains a
+shorter segment centered at that point.
+Finally, every extreme point of $\operatorname{co}F(x)$ belongs to
+$F(x)$. To see this, express an extreme point $p$ as a convex combination
+of points of $F(x)$, discarding zero coefficients. If a point in this
+combination differed from $p$, separating that term from the remaining
+terms would express $p$ as a nontrivial point of a segment in the convex
+hull, contradicting extremality. Thus every point with positive
+coefficient equals $p$, and in particular $p\in F(x)$.
+
+
+\subsection{A compact function space and a jointly measurable representative}
+
+Let $\lambda$ denote Lebesgue measure on $(0,1)$. For
+$n\in\NN_{\geq0}$ and $0\leq k<2^n$, put
+\[
+ J_{n,k}=\cbr{t\in(0,1):k2^{-n}\leq t<(k+1)2^{-n}}.
+\]
+Thus the $J_{n,k}$ form a partition of $(0,1)$. Let $\Dcal$ be the
+countable collection of these dyadic intervals.
+
+\begin{lemma}[Compact function ball and representatives]\label{lem:hilbert}
+Fix $d\geq1$ and $R<\infty$, with $R\geq0$. Let
+\[
+ \Hcal=L^2\rbr{(0,1),\RR^d},\qquad
+ \Bcal_R=\cbr{f\in\Hcal:\nbr{f}_2\leq R}.
+\]
+There is a compact metrizable topology on $\Bcal_R$ for which every
+pairing $f\mapsto\langle f,h\rangle$, $h\in\Hcal$, is continuous;
+this is precisely the restriction of the weak Hilbert-space topology.
+Moreover, there is a jointly Borel map
+\[
+ \Rcal:\Bcal_R\times(0,1)\longrightarrow\RR^d
+\]
+such that, for each $f\in\Bcal_R$, the function $t\mapsto\Rcal(f,t)$
+is a representative of the $L^2$ equivalence class $f$.
+\end{lemma}
+\begin{proof}
+For $f\in\Hcal$, define its dyadic averaging projection by
+\begin{equation}
+ D_nf(t)=\sum_{k=0}^{2^n-1}1_{J_{n,k}}(t)\,2^n
+                       \int_{J_{n,k}}f(v)\,dv.
+ \label{eq:dyadic-projection}
+\end{equation}
+This is the orthogonal projection onto the finite-dimensional space of
+functions constant on the intervals at level $n$: its difference from
+$f$ has integral zero on each such interval and is therefore orthogonal
+to every function in that space.
+
+The union of these finite-dimensional spaces is dense in $\Hcal$.
+Here is one direct justification. The closed scalar $L^2$ span of dyadic
+interval indicators contains the constant function, is closed under
+subtraction of an indicator from the constant function, and contains
+the indicator of a countable disjoint union whenever it contains all
+of the constituent indicators, by $L^2$ convergence of the partial
+sums. The elementary monotone-class argument applied to the dyadic
+intervals, which generate the Borel sets of $(0,1)$, therefore puts all
+Borel indicators in this closed span. Lebesgue measurable indicators
+have Borel versions, and simple functions are dense in $L^2$.
+Applying this coordinatewise proves the assertion. Consequently,
+\begin{equation}
+ \nbr{D_nf-f}_2\longrightarrow0.
+ \label{eq:dyadic-l2}
+\end{equation}
+Indeed, once a dyadic step function $h$ belongs to the range of $D_n$,
+the projection property gives $\nbr{f-D_nf}_2\leq\nbr{f-h}_2$.
+
+Applying Gram--Schmidt to the countable family of dyadic interval
+indicators multiplied by coordinate vectors, and discarding zero
+vectors, gives a countable orthonormal basis $(e_j)_{j\geq1}$ of
+$\Hcal$. On $\Bcal_R$ define
+\[
+ d_\mathrm{w}(f,g)=\sum_{j=1}^{\infty}2^{-j}
+             \min\cbr{1,\abr{\langle f-g,e_j\rangle}}.
+\]
+It is a metric because the basis separates the points of $\Hcal$.
+Convergence for this metric is exactly convergence of every basis
+coordinate. On $\Bcal_R$, this implies convergence of every pairing:
+for the finite basis expansion $h_L$ of $h$,
+\[
+ \abr{\langle f-g,h-h_L\rangle}
+       \leq 2R\nbr{h-h_L}_2,
+\]
+and the remaining finite-dimensional pairing is continuous in the
+coordinates. Conversely, the basis coordinates are among the weak
+pairings. The metric therefore induces precisely the weak topology
+on $\Bcal_R$.
+
+To prove compactness directly, take any sequence in $\Bcal_R$ and
+extract a subsequence along which every basis coordinate converges,
+using boundedness of each coordinate and a diagonal argument. Write
+$a_j$ for these limits. For every $L$, orthonormality gives
+$\sum_{j=1}^{L}a_j^2\leq R^2$. Hence $\sum_j a_je_j$ converges in
+$\Hcal$ to an element $f\in\Bcal_R$. The extracted subsequence
+converges to $f$ for $d_\mathrm{w}$. Thus this metric space is
+sequentially compact, and therefore compact.
+
+It remains to choose representatives jointly measurably; no
+pointwise convergence theorem for dyadic averages is needed. The map
+$(f,t)\mapsto D_nf(t)$ is jointly Borel, by its finite formula
+\eqref{eq:dyadic-projection} and continuity of its coefficient
+pairings. Also
+\[
+ \nbr{f}_2^2=\sum_{j=1}^{\infty}\langle f,e_j\rangle^2
+\]
+is Borel on $\Bcal_R$, and orthogonality gives the Borel identity
+\[
+ \nbr{f-D_nf}_2^2=\nbr{f}_2^2-\nbr{D_nf}_2^2.
+\]
+Set $n_0(f)=-1$. Recursively let $n_\ell(f)$ be the least integer
+$n>n_{\ell-1}(f)$ for which
+\[
+ \nbr{f-D_nf}_2^2\leq 2^{-2\ell}.
+\]
+Such an integer exists by~\eqref{eq:dyadic-l2}. Each $n_\ell$ is
+Borel, because it is the first index in a countable list satisfying
+Borel conditions. Therefore
+$(f,t)\mapsto D_{n_\ell(f)}f(t)$ is jointly Borel.
+Define $\Rcal(f,t)$ to be the limit of this sequence when it converges
+in $\RR^d$, and zero otherwise. The convergence set is Borel by the
+countable Cauchy criterion, so $\Rcal$ is jointly Borel.
+
+For a fixed $f$, choose any measurable representative $\widetilde f$.
+Tonelli's theorem and the defining error bounds give
+\[
+ \int_0^1\sum_{\ell=1}^{\infty}
+       \nbr{D_{n_\ell(f)}f(t)-\widetilde f(t)}^2\,dt
+ \leq\sum_{\ell=1}^{\infty}2^{-2\ell}<\infty.
+\]
+The summands therefore tend to zero for almost every $t$.
+It follows that $\Rcal(f,t)=\widetilde f(t)$ almost everywhere,
+which proves the representative assertion.
+\end{proof}
+
+\subsection{Countably many constraints for convex-valued functions}
+
+\begin{lemma}[Function constraints]\label{lem:function-constraints}
+Let $X$ be a standard Borel space, let $C\subseteq\RR^d$ be compact
+and contained in the Euclidean ball of radius $R$, and let
+$F:X\times(0,1)\rightrightarrows C$ have nonempty compact values and
+be measurable in the distance sense defined in Section~\ref{sec:selection}. For $r\in\QQ^d$, define
+\[
+ h_F(x,t,r)=\max_{y\in F(x,t)}r\cdot y.
+\]
+For $x\in X$ and $f\in\Bcal_R$, the following are equivalent:
+\begin{enumerate}
+ \item $f(t)\in\operatorname{co}F(x,t)$ for almost every $t$;
+ \item for every $J\in\Dcal$ and $r\in\QQ^d$,
+ \begin{equation}
+    \int_J r\cdot f(t)\,dt
+        \leq\int_J h_F(x,t,r)\,dt.
+    \label{eq:dyadic-constraints}
+ \end{equation}
+\end{enumerate}
+These are countably many constraints. Their nonnegative violation
+functions are Borel in $(x,f)$ and continuous in $f$ for the compact
+weak topology of Lemma~\ref{lem:hilbert}. In particular, for each $x$
+the set of functions in the first assertion is a closed subset of
+$\Bcal_R$.
+\end{lemma}
+\begin{proof}
+The support-function argument following Lemma~\ref{lem:lex},
+which applies Lemma~\ref{lem:constraints} to the distance constraint
+for $F(x,t)$, shows that $h_F$ is Borel in $(x,t)$ for every $r$.
+Its absolute value is at most $R\nbr{r}$. Bounded parameter integration, obtained by simple-function
+approximation, shows that $x\mapsto\int_J h_F(x,t,r)\,dt$ is Borel.
+The other side of~\eqref{eq:dyadic-constraints} is the continuous
+pairing of $f$ with the $L^2$ function $1_Jr$. Therefore the positive
+part of the difference of the two sides is jointly Borel and
+continuous in $f$ for each fixed $x$.
+
+The first assertion implies the second because every convex
+combination of points of $F(x,t)$ satisfies
+$r\cdot f(t)\leq h_F(x,t,r)$.
+For the converse, fix $x$ and $r\in\QQ^d$, and use any representative
+of $f$ to define the scalar $L^2$ function
+\[
+ a(t)=r\cdot f(t)-h_F(x,t,r).
+\]
+The inequalities~\eqref{eq:dyadic-constraints} imply that every
+dyadic average of $a$ is nonpositive. Thus $D_na\leq0$ almost
+everywhere for every $n$. By~\eqref{eq:dyadic-l2}, applied to scalar
+functions, $D_na\to a$ in $L^2$, and therefore in $L^1$ because
+$\lambda((0,1))=1$. Writing $a_+=\max\{a,0\}$, we have
+\[
+ 0\leq\int_0^1a_+(t)\,dt
+       \leq\int_0^1\abr{a(t)-D_na(t)}\,dt\longrightarrow0.
+\]
+Hence $r\cdot f(t)\leq h_F(x,t,r)$ almost everywhere.
+The rational directions are countable, so these inequalities hold
+simultaneously outside one null set. The rational support
+characterization~\eqref{eq:rational-support} now gives
+$f(t)\in\operatorname{co}F(x,t)$ outside that set.
+Finally, the constraints are weakly closed inequalities, so their
+intersection is closed in $\Bcal_R$.
+\end{proof}
+
+
+\subsection{An explicit decomposition of a probability kernel}
+\label{sec:kernel-decomposition}
+
+Let $X$ be the Borel parameter space, let $Z=\RR^r$ with
+$r\in\NN_{\geq0}$, and let $Q$ be a Borel probability kernel from
+$X$ to $Z$. Write $Q_x=Q(x,\cdot)$, and let $\lambda$ denote
+Lebesgue probability measure on $(0,1)$. We construct Borel functions
+$p_j:X\to[0,1]$, $z_j:X\to Z$, and
+$T:X\times(0,1)\to Z$ such that
+\begin{equation}
+    Q_x=\sum_{j\geq1}p_j(x)\delta_{z_j(x)}
+           +c(x)\,T(x,\cdot)_{\#}\lambda,
+    \qquad c(x)=1-\sum_{j\geq1}p_j(x).
+    \label{eq:kernel-split}
+\end{equation}
+Here $T(x,\cdot)_{\#}\lambda$ means the law of $T(x,t)$ when
+$t$ has law $\lambda$. The positive-weight terms in the sum enumerate
+each atom of $Q_x$ exactly once. When $c(x)>0$, the last probability
+measure is atomless, and its representation by $t$ admits a Borel inverse
+almost everywhere. No invertibility will be needed when $c(x)=0$.
+
+\paragraph{Coding the observation space.}
+We first give an explicit Borel bijection $\kappa:Z\to D$, where
+$D$ is a Borel subset of $(0,1)$ and $\kappa^{-1}:D\to Z$ is Borel.
+For $r\geq1$, fix the continuous bijection
+\[
+    b(x)=\frac12+\frac{\arctan x}{\pi}
+    \quad\text{from }\RR\text{ to }(0,1).
+\]
+For $t\in(0,1)$ let
+\[
+    d_k(t)=\lfloor2^kt\rfloor-2\lfloor2^{k-1}t\rfloor,
+    \qquad k\geq1.
+\]
+These are the canonical binary digits: dyadic numbers have the expansion
+ending in zeros. In particular, every such digit sequence contains a
+$1$ and has infinitely many zeros. Define
+\[
+    \kappa(x_1,\ldots,x_r)
+    =\sum_{k\geq1}\sum_{\ell=1}^{r}
+       2^{-r(k-1)-\ell}\,d_k\rbr{b(x_\ell)}.
+\]
+The interlaced digit sequence contains a $1$ and infinitely many zeros,
+so the displayed number lies in $(0,1)$ and has exactly these canonical
+digits. Its image $D$ consists of those $t\in(0,1)$ for which, for every
+$\ell\in\{1,\ldots,r\}$, the subsequence
+\[
+    \bigl(d_{r(k-1)+\ell}(t)\bigr)_{k\geq1}
+\]
+contains a $1$ and has infinitely many zeros. This is a Borel condition,
+being a finite combination of countable unions and intersections of
+conditions on individual Borel digit functions. On $D$, put
+\[
+    y_\ell(t)=\sum_{k\geq1}2^{-k}d_{r(k-1)+\ell}(t).
+\]
+Each $y_\ell(t)$ lies in $(0,1)$ and has the indicated canonical digits.
+Consequently
+\[
+    \kappa^{-1}(t)
+    =\bigl(b^{-1}(y_1(t)),\ldots,b^{-1}(y_r(t))\bigr)
+\]
+is a Borel inverse. If $r=0$, take $D=\{1/2\}$ and map the unique
+point of $\RR^0$ to $1/2$; the same conclusions hold. Fix throughout
+one $z_0\in Z$ and write $d_0=\kappa(z_0)$.
+
+\paragraph{Enumerating the atoms measurably.}
+Push $Q_x$ forward by $\kappa$ and call the resulting probability
+measure on $[0,1]$ $\nu_x$. Thus $\nu_x(D)=1$ for every $x$, and
+$x\mapsto\nu_x$ is a Borel kernel. Define
+\[
+    F_x(a)=\nu_x([0,a]),\qquad
+    F_x^-(a)=\nu_x([0,a)),\qquad 0\leq a\leq1.
+\]
+Both functions are jointly Borel in $(x,a)$: they are integrals against
+a Borel kernel of the respective jointly Borel functions
+$1_{\{w\leq a\}}$ and $1_{\{w<a\}}$. The elementary rule that such
+parameterized integrals are Borel follows from indicators of rectangles,
+simple functions, and monotone limits.
+
+For $t\in(0,1)$ define the quantile
+\[
+    G_x(t)=\inf\cbr{a\in[0,1]:F_x(a)\geq t}.
+\]
+The set is nonempty because $F_x(1)=1$. Right continuity of $F_x$,
+which follows from continuity from above of a finite measure, shows
+that its infimum belongs to the set. Therefore
+\[
+    G_x(t)\leq a\quad\Longleftrightarrow\quad t\leq F_x(a)
+    \qquad(0\leq a\leq1).
+\]
+Using rational $a$ proves that $(x,t)\mapsto G_x(t)$ is Borel.
+The same equivalence gives
+\[
+    \lambda\cbr{t:G_x(t)\leq a}=F_x(a).
+\]
+Since intervals $[0,a]$ determine a probability measure on $[0,1]$,
+it follows that $(G_x)_{\#}\lambda=\nu_x$.
+
+Enumerate $\QQ\cap(0,1)$ as $(t_j)_{j\geq1}$, without repetitions,
+and set
+\begin{align*}
+    a_j(x)&=G_x(t_j),\\
+    p_j(x)&=\rbr{F_x(a_j(x))-F_x^-(a_j(x))}
+          1_{\{a_j(x)\ne a_k(x)\text{ for every }k<j\}},\\
+    z_j(x)&=
+    \begin{cases}
+       \kappa^{-1}(a_j(x)),&a_j(x)\in D,\\
+       z_0,&a_j(x)\notin D.
+    \end{cases}
+\end{align*}
+All these functions are Borel. If $a$ is an atom of $\nu_x$, the
+nonempty interval $(F_x^-(a),F_x(a))$ contains some $t_j$.
+For this $j$ the definition of the quantile gives $G_x(t_j)=a$:
+every point below $a$ has cumulative mass less than $t_j$, whereas
+$a$ has cumulative mass greater than $t_j$. Thus every atom occurs
+among the candidates $a_j(x)$. The indicator in $p_j$ retains its
+mass only at its first occurrence. Conversely, every positive $p_j(x)$
+is the mass of an atom. Such an $a_j(x)$ belongs to $D$, since
+$\nu_x(D)=1$.
+
+It follows that
+\[
+    \nu_x^{\mathrm c}
+       :=\nu_x-\sum_{j\geq1}p_j(x)\delta_{a_j(x)}
+\]
+is a nonnegative atomless finite measure. Nonnegativity follows first
+for each finite sum of distinct atoms and then by passage to the limit;
+the enumeration removes the full mass of every atom. For every Borel
+set, its mass under $\nu_x^{\mathrm c}$ is a Borel function of $x$,
+by the countable-sum formula above. Its total mass is
+$c(x)=1-\sum_jp_j(x)$. Define the Borel probability kernel
+\[
+    \nu_x^0=
+    \begin{cases}
+       \nu_x^{\mathrm c}/c(x),&c(x)>0,\\
+       \delta_{d_0},&c(x)=0.
+    \end{cases}
+\]
+It is supported on $D$ in both cases, and is atomless whenever $c(x)>0$.
+
+\paragraph{Representing and recovering the diffuse observation.}
+Let $F_x^0$ and $G_x^0$ be the CDF and quantile of $\nu_x^0$,
+defined exactly as above. They are jointly Borel and
+$(G_x^0)_{\#}\lambda=\nu_x^0$. If $c(x)>0$, atomlessness implies
+that $F_x^0$ is continuous on $[0,1]$; moreover
+$F_x^0(0)=0$ and $F_x^0(1)=1$, because $\nu_x^0$ is supported on
+$D\subset(0,1)$. Hence
+\begin{equation}
+    F_x^0(G_x^0(t))=t\quad(0<t<1),\qquad
+    G_x^0(F_x^0(a))=a
+       \quad\text{for }\nu_x^0\text{-almost every }a,
+    \quad c(x)>0.
+    \label{eq:quantile-inverse}
+\end{equation}
+For the first equality, the quantile definition gives
+$F_x^0(G_x^0(t))\geq t$. A strict inequality would, by continuity,
+give a smaller point whose CDF is still at least $t$, contradicting
+the infimum defining $G_x^0(t)$. The endpoint $0$ cannot be that
+quantile because $t>0=F_x^0(0)$. For the second equality, write
+$a=G_x^0(t)$ under the pushforward identity
+$(G_x^0)_{\#}\lambda=\nu_x^0$ and use the first equality. This also
+shows that $F_x^0(a)\in(0,1)$ for $\nu_x^0$-almost every $a$.
+
+Define, for $0<t<1$,
+\[
+    T(x,t)=
+    \begin{cases}
+       \kappa^{-1}(G_x^0(t)),&G_x^0(t)\in D,\\
+       z_0,&G_x^0(t)\notin D,
+    \end{cases}
+    \qquad
+    L(x,z)=F_x^0(\kappa(z)).
+\]
+Extend $T$ to $t=0,1$ by setting $T(x,0)=T(x,1)=z_0$.
+Both $T$ and $L$ are Borel. Since $\nu_x^0(D)=1$, the default case
+in the definition of $T$ occurs on a $\lambda$-null set for each
+$x$. Consequently
+\[
+    T(x,\cdot)_{\#}\lambda=(\kappa^{-1})_{\#}\nu_x^0,
+\]
+and the decomposition of $\nu_x$ proves~\eqref{eq:kernel-split}.
+Equivalently, for every bounded Borel $\varphi:Z\to\RR$,
+\[
+    \int_Z\varphi(z)\,Q_x(dz)
+    =\sum_{j\geq1}p_j(x)\varphi(z_j(x))
+      +c(x)\int_0^1\varphi(T(x,t))\,dt.
+\]
+When $c(x)>0$,~\eqref{eq:quantile-inverse} gives
+\begin{equation}
+    \begin{aligned}
+       L(x,T(x,t))&=t
+          &&\text{for }\lambda\text{-almost every }t,\\
+       T(x,L(x,z))&=z
+          &&\text{for }T(x,\cdot)_{\#}\lambda
+                          \text{-almost every }z.
+    \end{aligned}
+    \label{eq:original-inverse}
+\end{equation}
+The first identity follows by substituting the definitions outside the
+null set where $G_x^0(t)\notin D$. The second follows by writing
+$z=T(x,t)$ under its pushforward law and using the first identity.
+In particular, the recovered argument $L(x,z)$ lies in $(0,1)$ almost
+everywhere for that law, so the artificial endpoint definitions do not
+affect either identity. If $c(x)=0$, the diffuse term in
+\eqref{eq:kernel-split} has weight zero, $T(x,t)=z_0$ for all
+$t\in(0,1)$, and no inverse assertion is made or needed. This also
+covers the singleton observation space, for which every $Q_x$ is
+entirely atomic.
+
+
+\subsection{Compact witnesses for the integral}
+
+We now prove Theorem~\ref{thm:selection}. Its case $M=0$ is immediate:
+all selections and integrals are zero. Assume $M>0$ and write
+$R=\sqrt d\,M$. Use the kernel decomposition just constructed and put
+\[
+    \widehat F(x,t)=F(x,T(x,t)).
+\]
+This correspondence is measurable and nonempty compact-valued.
+Lemma~\ref{lem:constraints} supplies a Borel baseline selector
+$b(x,z)\in F(x,z)$, using distance to $F$ as a constraint.
+
+The fixed compact metric space of witnesses is
+\[
+    B=C^{\NN}\times \Bcal_R.
+\]
+Its elements are $(\alpha,f)$, with $\alpha=(\alpha_j)_{j\geq1}$
+and $f$ an $L^2$ equivalence class. The countable product of copies
+of $C$ is compact metrizable by a coordinate diagonal argument;
+combining with the compact $\Bcal_R$ preserves compactness.
+For each $x$, impose the conditions
+\begin{equation}
+    \alpha_j\in F(x,z_j(x))\quad(j\geq1),\qquad
+    f(t)\in\operatorname{co}\widehat F(x,t)
+                           \quad\lambda\text{-almost everywhere}.
+    \label{eq:witness-constraints}
+\end{equation}
+Call the resulting set $A(x)$. The atomic conditions use the
+continuous-in-$\alpha_j$ distances to $F(x,z_j(x))$.
+Lemma~\ref{lem:function-constraints} expresses the function condition
+as countably many continuous constraints on $\Bcal_R$. Thus all of
+\eqref{eq:witness-constraints} fit Lemma~\ref{lem:constraints} on
+the fixed compact $B$. The set is nonempty: take
+$\alpha_j=b(x,z_j(x))$ and the $L^2$ class of $b(x,T(x,t))$.
+
+Define the mean map
+\begin{equation}
+    J(x,\alpha,f)
+       =\sum_jp_j(x)\alpha_j+c(x)\int_0^1f(t)\,dt.
+    \label{eq:mean-map}
+\end{equation}
+It is Borel in its arguments and continuous in $(\alpha,f)$ for
+each $x$. For the atomic sum, its finite partial sums are continuous
+and its tail norm is bounded, uniformly over $\alpha\in C^{\NN}$,
+by $\sqrt d M\sum_{j>l}p_j(x)\to0$. The function integral is a
+continuous pairing on $\Bcal_R$.
+It follows from Lemma~\ref{lem:constraints} that
+\[
+    I^{\mathrm{rel}}(x)=\{J(x,\alpha,f):(\alpha,f)\in A(x)\}
+\]
+is nonempty, compact, and measurable. We have temporarily allowed
+convexification only on the function coordinate; no
+convexification was made at the atoms.
+
+Every deterministic Borel selection $h(z)\in F(x,z)$ produces a
+witness with $\alpha_j=h(z_j(x))$ and $f(t)=h(T(x,t))$.
+Equation~\eqref{eq:kernel-split} gives
+\begin{equation}
+    I(x)\subseteq I^{\mathrm{rel}}(x).
+    \label{eq:pure-subset}
+\end{equation}
+To prove the converse and the joint realization assertion, fix a
+parameter $(x,v)$ in the Borel graph of $I^{\mathrm{rel}}$ and
+add the constraint $J(x,\alpha,f)=v$ to~\eqref{eq:witness-constraints}.
+This gives a nonempty compact set $A(x,v)$ with the same constraint
+regularity.
+
+On $B$, all scalar atomic coordinates and the functionals
+\[
+    f\longmapsto\int_D f_l(t)\,dt,
+       \qquad D\text{ dyadic},\quad 1\leq l\leq d,
+\]
+form a countable family of continuous affine functions separating
+points. They separate the $L^2$ coordinate because the dyadic step
+functions are dense. Lemma~\ref{lem:lex} therefore chooses a Borel
+witness $(\alpha^*(x,v),f^*(x,v))\in A(x,v)$ which cannot be the
+midpoint of two distinct points of $A(x,v)$.
+
+\subsection{Eliminating convexification}
+
+We prove, separately for each $(x,v)$, that
+\begin{equation}
+    f^*(x,v)(t)\in\widehat F(x,t)
+                     \quad\lambda\text{-almost everywhere}.
+    \label{eq:purity}
+\end{equation}
+Fix $(x,v)$ and abbreviate $f=f^*(x,v)$ and
+$K(t)=\operatorname{co}\widehat F(x,t)$. Use the Borel representative
+$f(t)=\Rcal(f,t)$ from Lemma~\ref{lem:hilbert}.
+The membership $f(t)\in K(t)$ holds almost everywhere by construction.
+
+Suppose that~\eqref{eq:purity} fails on a positive-measure set, and
+discard the null set where $f(t)\notin K(t)$. Since
+every extreme point of $K(t)$ belongs to $\widehat F(x,t)$, each
+such $f(t)$ admits a nonzero symmetric displacement $a$ with
+$f(t)+a,f(t)-a\in K(t)$. For some integer $l\geq1$ the Borel set
+\[
+    E_l=\cbr{t:\exists a\in[-2M,2M]^d,\
+             \nbr{a}\geq1/l,\ f(t)+a,f(t)-a\in K(t)}
+\]
+therefore has positive measure. Both its measurability and a Borel
+choice $a(t)$ on it follow from Lemma~\ref{lem:constraints}, using
+the constraints
+\[
+    \operatorname{dist}(f(t)+a,K(t))=0,\quad
+    \operatorname{dist}(f(t)-a,K(t))=0,\quad
+    (1/l-\nbr{a})_+=0.
+\]
+Here $K(t)$ is measurable by the convex-hull construction above,
+and all these constraints are continuous in $a$. Set $E=E_l$ and
+put $a(t)=0$ outside $E$.
+
+Split $E$ into $d+1$ disjoint measurable sets $E_1,\ldots,E_{d+1}$
+of positive measure. This uses only atomlessness of Lebesgue
+measure: the function $s\mapsto\lambda(E\cap(0,s))$ is continuous,
+so choose cut points giving equal shares. The $d+1$ vectors
+\[
+    b_j=\int_{E_j}a(t)\,dt\in\RR^d
+\]
+are linearly dependent. Choose real coefficients $\gamma_j$, not
+all zero, satisfying $\sum_j\gamma_jb_j=0$, and scale them so that
+$\max_j|\gamma_j|=1$. The function
+\[
+    h(t)=\sum_{j=1}^{d+1}\gamma_j1_{E_j}(t)a(t)
+\]
+is nonzero in $L^2$: at least one coefficient is nonzero on a set
+of positive measure where $\nbr{a(t)}\geq1/l$.
+It has integral zero. Since $|\gamma_j|\leq1$ and $K(t)$ is convex,
+$f(t)\pm h(t)\in K(t)$ almost everywhere. These functions belong
+to $\Bcal_R$ because their values lie in the cube $C$.
+
+Keeping every atomic coordinate equal to $\alpha_j^*$, the two
+witnesses $(\alpha^*,f+h)$ and $(\alpha^*,f-h)$ satisfy all of
+\eqref{eq:witness-constraints}. Their means in~\eqref{eq:mean-map}
+are unchanged, because $\int h=0$. They are distinct elements of
+$A(x,v)$ with midpoint $(\alpha^*,f)$. This contradicts its selection
+by Lemma~\ref{lem:lex}, and proves~\eqref{eq:purity}.
+The proof also works if $c(x)=0$; the function coordinate then has
+weight zero in the mean map.
+
+\subsection{Returning to the observation space}
+
+The jointly Borel function
+\[
+    w(x,v,t)=\Rcal(f^*(x,v),t)
+\]
+represents the selected function and belongs to $\widehat F(x,t)$
+for almost every $t$, separately for every $(x,v)$.
+Extend it by zero at $t=0,1$.
+For $z\in Z$, define a raw Borel output as follows. If
+$p_j(x)>0$ and $z=z_j(x)$ for some $j$, output
+$\alpha_j^*(x,v)$; such a positive-weight index is unique. At the
+other observations, if $c(x)>0$, output
+\[
+    w(x,v,L(x,z)),\qquad L(x,z)=F_x^0(\kappa(z));
+\]
+if $c(x)=0$, output the baseline $b(x,z)$.
+All cases are Borel: the atomic case is a countable disjoint union
+of Borel tests and the other maps were constructed jointly Borel.
+
+On the atomless component, the identities~\eqref{eq:original-inverse}
+show that this raw output has integral $\int_0^1 f^*(x,v)(t)\,dt$
+under its normalized law, and belongs to $F(x,z)$ almost everywhere.
+To check both assertions, integrate through $z=T(x,t)$.
+Almost every $t$ satisfies $L(x,T(x,t))=t$, and the output becomes
+$w(x,v,t)\in F(x,T(x,t))$. The countable set of atoms of the original
+kernel has zero measure under this atomless law. The atomic part
+has the exact selected values, each in $F(x,z_j(x))$.
+
+Finally, define $g(x,v,z)$ to equal this raw output whenever it is
+in $F(x,z)$, and otherwise to equal $b(x,z)$. Membership is a Borel
+test, using membership in the fixed cube and then distance to $F$.
+This correction is Borel, guarantees membership at every observation,
+and changes the raw output only on a $Q_x$-null set for each $(x,v)$.
+Consequently~\eqref{eq:kernel-split} and~\eqref{eq:mean-map} give
+\[
+    \int g(x,v,z)\,Q(x,dz)
+       =\sum_jp_j(x)\alpha_j^*(x,v)
+                    +c(x)\int_0^1f^*(x,v)(t)\,dt=v.
+\]
+Thus every $v\in I^{\mathrm{rel}}(x)$ belongs to $I(x)$, with a
+jointly Borel exact realizer. Combined with~\eqref{eq:pure-subset},
+this proves $I=I^{\mathrm{rel}}$. Its nonemptiness, compactness,
+and measurability were established before purification. The realizer
+just constructed proves the last assertion of
+Theorem~\ref{thm:selection}, completing its proof.
+\hfill$\square$
+
+
